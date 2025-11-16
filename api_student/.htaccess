@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Kalau folder kamu bernama /api_student/
+RewriteBase /api_student/
+
+# Kalau file / folder fisik ada, jangan di-redirect (agar CSS/JS swagger bisa jalan)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Arahkan semua request ke api.php dan teruskan path-nya
+RewriteRule ^(.*)$ api.php/$1 [QSA,L]
